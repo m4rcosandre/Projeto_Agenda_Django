@@ -2,10 +2,12 @@
 *.log
 *.pot
 *.pyc
-__pycache__
+__pycache__/
 db.sqlite3
-media
-
+media/
+static/
+project/local_settings.py
+utils/
 # Backup files # 
 *.bak 
 
