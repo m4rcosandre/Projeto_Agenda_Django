@@ -1,4 +1,4 @@
-plicação web de agenda em que cada usuário cria uma conta e cadastra os seus contatos, com foto, categoria e busca. Projeto de estudo para praticar Django: autenticação, formulários, banco de dados relacional e templates.
+Aplicação web de agenda em que cada usuário cria uma conta e cadastra os seus contatos, com foto, categoria e busca. Projeto de estudo para praticar Django: autenticação, formulários, banco de dados relacional e templates.
 
 ## Funcionalidades
 
