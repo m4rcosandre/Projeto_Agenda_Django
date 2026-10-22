@@ -1,3 +1,5 @@
+# Agenda de Contatos (Django)
+
 Aplicação web de agenda em que cada usuário cria uma conta e cadastra os seus contatos, com foto, categoria e busca. Projeto de estudo para praticar Django: autenticação, formulários, banco de dados relacional e templates.
 
 ## Funcionalidades
@@ -31,3 +33,34 @@ contact/           app principal
 base_templates/    base.html e parciais (cabeçalho, mensagens, paginação)
 base_static/       CSS global
 ```
+
+## Como rodar
+
+1. Clone o repositório e entre na pasta do projeto.
+2. Crie e ative o ambiente virtual.
+
+   Windows (PowerShell):
+```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+```
+
+   Linux ou macOS:
+```bash
+   python3 -m venv venv
+   source venv/bin/activate
+```
+
+3. Instale as dependências e prepare o banco:
+```bash
+   pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py createsuperuser
+```
+
+4. Inicie o servidor:
+```bash
+   python manage.py runserver
+```
+
+Acesse `http://127.0.0.1:8000/`. O cadastro de usuário fica em `/user/create/` e o admin em `/admin/`.
