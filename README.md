@@ -16,9 +16,10 @@ Aplicação web de agenda em que cada usuário cria uma conta e cadastra os seus
 ## Tecnologias
 
 - Python 3.12 ou superior
-- Django 6.0
+- Django 6.1
 - SQLite
 - Pillow (upload de imagens)
+- python-dotenv (variáveis de ambiente)
 - HTML e CSS (templates Django com herança e parciais)
 
 ## Estrutura
@@ -32,35 +33,73 @@ contact/           app principal
   templates/       telas do app
 base_templates/    base.html e parciais (cabeçalho, mensagens, paginação)
 base_static/       CSS global
+.env.example       modelo das variáveis de ambiente
+requirements.txt   dependências do projeto
 ```
+
+## Variáveis de ambiente
+
+As configurações sensíveis ficam em um arquivo `.env`, que não é versionado. O arquivo `.env.example` mostra o formato esperado.
+
+| Variável | Descrição |
+|----------|-----------|
+| `SECRET_KEY` | Chave secreta do Django. Gere uma própria (passo 4 abaixo). |
+| `DEBUG` | `True` em desenvolvimento. Se ausente, assume `False`. |
+| `ALLOWED_HOSTS` | Hosts permitidos, separados por vírgula. Ex.: `127.0.0.1,localhost` |
 
 ## Como rodar
 
 1. Clone o repositório e entre na pasta do projeto.
+
 2. Crie e ative o ambiente virtual.
 
-   Windows (PowerShell):
+Windows (PowerShell):
 ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-   Linux ou macOS:
+Se o PowerShell bloquear a ativação, rode antes: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`
+
+Linux ou macOS:
 ```bash
-   python3 -m venv venv
-   source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-3. Instale as dependências e prepare o banco:
+3. Instale as dependências:
 ```bash
-   pip install -r requirements.txt
-   python manage.py migrate
-   python manage.py createsuperuser
+pip install -r requirements.txt
 ```
 
-4. Inicie o servidor:
+4. Crie o arquivo `.env` a partir do modelo.
+
+Windows (PowerShell):
+```powershell
+copy .env.example .env
+```
+
+Linux ou macOS:
 ```bash
-   python manage.py runserver
+cp .env.example .env
+```
+
+Gere uma chave secreta:
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Cole a chave gerada em `SECRET_KEY` dentro do `.env`, entre aspas simples.
+
+5. Prepare o banco de dados e crie um usuário administrador:
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+6. Inicie o servidor:
+```bash
+python manage.py runserver
 ```
 
 Acesse `http://127.0.0.1:8000/`. O cadastro de usuário fica em `/user/create/` e o admin em `/admin/`.
